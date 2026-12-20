@@ -373,7 +373,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
       <p class="soft">The Accounting and Entrepreneurship Summit for Students, "Transcending Known Boundaries", at the University of Lagos. Greatness hosted on the main stage.</p>
     </div>
     <div class="player" id="player">
-      <video id="fv" src="media/access-film.mp4" data-poster="media/access-film.jpg" preload="none" playsinline controls aria-label="ACCESS summit event film"></video>
+      <video id="fv" src="media/access-film.mp4" data-poster="media/access-film.jpg" preload="none" playsinline aria-label="ACCESS summit event film"></video>
       <button class="bigplay" id="fplay" aria-label="Play film: ACCESS summit event">Play film</button>
     </div>
     <div class="meta"><span><b>Venue</b> · J.F. Ade Ajayi Auditorium, UNILAG</span><span><b>Date</b> · June 2026</span><span><b>Film</b> · Storytide Media</span></div>
@@ -561,22 +561,23 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
     ['client-review','In the client\u2019s words','Post-event review'],['highlights','Highlights','Stages across Lagos']
   ];
   const row = $('row'), aud = $('aud');
-  row.innerHTML = reels.map(([f,t,s]) => `<div class="reel"><video src="media/${f}.mp4" data-poster="media/${f}.jpg" preload="none" playsinline controls aria-label="${t}"></video><button class="play" aria-label="Play ${t}">${playSvg}</button><div class="cap"><small>${s}</small><b>${t}</b></div></div>`).join('');
+  row.innerHTML = reels.map(([f,t,s]) => `<div class="reel"><video src="media/${f}.mp4" data-poster="media/${f}.jpg" preload="none" playsinline aria-label="${t}"></video><button class="play" aria-label="Play ${t}">${playSvg}</button><div class="cap"><small>${s}</small><b>${t}</b></div></div>`).join('');
   // load video cover images only when their section is close to the screen
   const pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); }); pio.unobserve(e.target); }), {rootMargin: '900px 0px'});
   ['film', 'reels'].forEach(id => pio.observe($(id)));
-  const media = () => [...document.querySelectorAll('video[controls]'), aud];
+  const media = () => [...document.querySelectorAll('.reel video, #fv'), aud];
   const solo = v => media().forEach(o => { if (o !== v) o.pause(); });
   const wire = (box, v, btn) => {
     btn.addEventListener('click', () => v.play().catch(() => {}));
-    v.addEventListener('play', () => { box.classList.add('on'); solo(v); });
-    v.addEventListener('pause', () => box.classList.remove('on'));
-    v.addEventListener('ended', () => box.classList.remove('on'));
+    v.addEventListener('play', () => { box.classList.add('on'); v.controls = true; solo(v); });
+    v.addEventListener('click', () => { if (!v.controls && v.paused) v.play().catch(() => {}); });
+    v.addEventListener('pause', () => { if (!v.seeking) { box.classList.remove('on'); v.controls = false; } });
+    v.addEventListener('ended', () => { box.classList.remove('on'); v.controls = false; });
   };
   document.querySelectorAll('.reel').forEach(r => wire(r, r.querySelector('video'), r.querySelector('.play')));
   wire($('player'), $('fv'), $('fplay'));
   const vio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.pause(); }), {threshold: 0.15});
-  document.querySelectorAll('video[controls]').forEach(v => vio.observe(v));
+  document.querySelectorAll('.reel video, #fv').forEach(v => vio.observe(v));
   const step = d => row.scrollBy({left: d * (row.querySelector('.reel').offsetWidth + 18), behavior: 'smooth'});
   $('prev').addEventListener('click', () => step(-1));
   $('next').addEventListener('click', () => step(1));
