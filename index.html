@@ -244,7 +244,7 @@ form{background:var(--card);border:1px solid var(--line);border-radius:24px;padd
 .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}
-input[type=date]{cursor:pointer;color-scheme:dark}input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}#tolab[hidden]{display:none}.dcell{display:grid;gap:6px;align-content:start}.drow{display:grid;gap:10px}.drow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drow input[type=date]{padding-right:10px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
+input[type=date],input[type=time]{cursor:pointer;color-scheme:dark}#tcell[hidden]{display:none}input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}#tolab[hidden]{display:none}.dcell{display:grid;gap:6px;align-content:start}.drow{display:grid;gap:10px}.drow.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drow input[type=date]{padding-right:10px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
 input,select,textarea{font:inherit;font-size:16px;font-weight:400;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s}
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
@@ -499,11 +499,12 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
       </label>
       <label>Duration<select id="dur" name="dur"><option>Half day</option><option>Full day</option><option>Multi-day</option><option>Evening</option><option>Not applicable</option></select></label>
       <div class="dcell"><div class="drow" id="drow"><label><span id="dlab">Date</span><input id="date" name="date" type="date" aria-describedby="e-date e-dhint"></label><label id="tolab" hidden>To<input id="date2" name="date_to" type="date" aria-describedby="e-date2 e-dhint"></label></div><small class="opt" id="e-dhint">Tap to pick from the calendar</small><small class="err" id="e-date"></small><small class="err" id="e-date2"></small></div>
+      <div class="dcell" id="tcell"><div class="drow two"><label>Starts at<input id="t1" name="time_from" type="time" step="900" aria-describedby="e-t2"></label><label>Ends at<input id="t2" name="time_to" type="time" step="900" aria-describedby="e-t2"></label></div><small class="err" id="e-t2"></small></div>
+      <label>Expected guests<input id="guests" name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="e-guests"><small class="err" id="e-guests"></small></label>
       <label>City<input id="city" name="city" placeholder="e.g. Lagos, Houston, London" maxlength="80" autocomplete="address-level2"></label>
       <label>State or region<input id="state" name="state" placeholder="e.g. Lagos State, Texas, Greater London" maxlength="80" autocomplete="address-level1"></label>
       <label>Country<input id="country" name="country" list="countries" placeholder="Start typing, e.g. Nigeria" maxlength="80" autocomplete="country-name"><datalist id="countries"><option value="Nigeria"><option value="Ghana"><option value="United States"><option value="United Kingdom"><option value="Canada"><option value="South Africa"><option value="Kenya"><option value="Cameroon"><option value="Côte d'Ivoire"><option value="Senegal"><option value="Benin"><option value="Togo"><option value="Sierra Leone"><option value="Liberia"><option value="Gambia"><option value="Rwanda"><option value="Uganda"><option value="Tanzania"><option value="Ethiopia"><option value="Egypt"><option value="Morocco"><option value="United Arab Emirates"><option value="Qatar"><option value="Saudi Arabia"><option value="Ireland"><option value="France"><option value="Germany"><option value="Netherlands"><option value="Belgium"><option value="Spain"><option value="Italy"><option value="Portugal"><option value="Switzerland"><option value="Sweden"><option value="Norway"><option value="Australia"><option value="New Zealand"><option value="India"><option value="China"><option value="Japan"><option value="Singapore"><option value="Brazil"><option value="Jamaica"><option value="Trinidad and Tobago"></datalist></label>
-      <label class="full">Venue<input id="loc" name="loc" placeholder="Venue or hall, if known" maxlength="140"></label>
-      <label>Expected guests<input id="guests" name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="e-guests"><small class="err" id="e-guests"></small></label>
+      <label>Venue<input id="loc" name="loc" placeholder="Venue or hall, if known" maxlength="140"></label>
       <label class="full">Tell her about it<textarea id="msg" name="msg" maxlength="2000" placeholder="Theme, programme, dignitaries expected, script length for voice-overs" aria-describedby="e-msg"></textarea><small class="err" id="e-msg"></small></label>
       <div class="full"><button class="btn" type="submit" id="fsend">Send enquiry</button> <span class="note" id="fnote"></span></div>
       <div id="sent" class="full" role="status" tabindex="-1"><b>Thank you — your enquiry has been sent.</b> <span class="soft">Greatness will get back to you on the phone number or email you gave. A copy is below for your records.</span></div>
@@ -802,11 +803,12 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
   if (!SEND_DIRECT) { $('fsend').textContent = 'Prepare my enquiry'; $('how2').textContent = 'Send it by email'; $('how2t').textContent = 'The form writes the email for you to send.'; }
   const today = new Date(); today.setHours(0, 0, 0, 0);
   $('date').min = $('date2').min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  ['date', 'date2'].forEach(id => { const dp = $(id); const openCal = () => { try { dp.showPicker(); } catch (e) {} };
+  ['date', 'date2', 't1', 't2'].forEach(id => { const dp = $(id); const openCal = () => { try { dp.showPicker(); } catch (e) {} };
     dp.addEventListener('click', openCal); dp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCal(); } }); });
   const multi = () => $('dur').value === 'Multi-day';
   const setMulti = () => { const m = multi(); $('tolab').hidden = !m; $('drow').classList.toggle('two', m); $('dlab').textContent = m ? 'From' : 'Date'; if (!m) { $('date2').value = ''; $('e-date2').textContent = ''; $('date2').setAttribute('aria-invalid', 'false'); } };
-  $('dur').addEventListener('change', setMulti); setMulti();
+  const setTime = () => { const na = $('dur').value === 'Not applicable'; $('tcell').hidden = na; if (na) { $('t1').value = $('t2').value = ''; $('e-t2').textContent = ''; } };
+  $('dur').addEventListener('change', () => { setMulti(); setTime(); }); setMulti(); setTime();
   $('date').addEventListener('change', () => { $('date2').min = $('date').value || $('date').min; });
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, phoneRe = /^\+?[\d\s().-]{7,20}$/;
   const checks = {
@@ -814,6 +816,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
     reach: () => { const r = val('reach'); if (!r) return 'Please add a phone number or email so she can reply.'; if (r.includes('@')) return emailRe.test(r) ? '' : 'That email address doesn\u2019t look complete.'; return phoneRe.test(r) && r.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid phone number (with country code if outside Nigeria) or an email.'; },
     date: () => { const d = val('date'); if (!d) return ''; const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd) < today ? 'Please choose a date from today onwards.' : ''; },
     date2: () => { const e = val('date2'); if (!multi() || !e) return ''; const s0 = val('date'); if (!s0) return 'Please choose the start date too.'; return e < s0 ? 'The end date must be after the start date.' : ''; },
+    t2: () => { const a = val('t1'), b = val('t2'); if (!b || !a || multi()) return ''; return b <= a ? 'The end time must be after the start time.' : ''; },
     guests: () => { const g = val('guests'); if (!g) return ''; const n = Number(g); return Number.isInteger(n) && n >= 1 && n <= 100000 ? '' : 'Please enter a whole number of guests.'; },
     msg: () => val('msg').length > 2000 ? 'Please keep this under 2,000 characters.' : ''
   };
@@ -821,13 +824,14 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
   Object.keys(checks).forEach(id => { $(id).addEventListener('blur', () => { if (val(id) || $(id).getAttribute('aria-invalid') === 'true') check(id); }); $(id).addEventListener('input', () => { if ($(id).getAttribute('aria-invalid') === 'true') check(id); }); });
   const compose = () => {
     let d = val('date');
+    const tf = x => { const [h, m] = x.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
     const fmt = x => { const [y,m,dd] = x.split('-').map(Number); return new Date(y, m-1, dd).toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long', year:'numeric'}); };
     if (d) { d = fmt(d); if (multi() && val('date2')) d = `${d} to ${fmt(val('date2'))}`; }
     const type = val('type').toLowerCase(), vo = type === 'voice-over';
     $('out').textContent = [
       'Hello Greatness,\n',
       vo ? `I'd like to book you for a voice-over.` : `I'd like to book you as MC for ${/^[aeiou]/.test(type) ? 'an' : 'a'} ${type}.`,
-      val('org') && `Organisation: ${val('org')}`, d && `${vo ? 'Needed by' : multi() && val('date2') ? 'Dates' : 'Date'}: ${d}`, val('dur') !== 'Not applicable' && `Duration: ${val('dur')}`,
+      val('org') && `Organisation: ${val('org')}`, d && `${vo ? 'Needed by' : multi() && val('date2') ? 'Dates' : 'Date'}: ${d}`, val('dur') !== 'Not applicable' && `Duration: ${val('dur')}`, (val('t1') || val('t2')) && `Time: ${[val('t1') && 'from ' + tf(val('t1')), val('t2') && 'to ' + tf(val('t2'))].filter(Boolean).join(' ')}`,
       [val('city'), val('state'), val('country')].filter(Boolean).length && `Location: ${[val('city'), val('state'), val('country')].filter(Boolean).join(', ')}`, val('loc') && `Venue: ${val('loc')}`, val('guests') && `Expected guests: ${val('guests')}`,
       val('msg') && `\n${val('msg')}`,
       `\n${val('name')} — ${val('reach')}`
