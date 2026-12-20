@@ -244,6 +244,7 @@ form{background:var(--card);border:1px solid var(--line);border-radius:24px;padd
 .full{grid-column:1/-1}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}
+input[type=date]{cursor:pointer;color-scheme:dark}input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(72%) sepia(42%) saturate(520%) hue-rotate(2deg);opacity:1;width:20px;height:20px}.opt{color:var(--mute);font-size:.85em;font-weight:400}
 input,select,textarea{font:inherit;font-size:16px;font-weight:400;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s}
 textarea{min-height:120px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
@@ -496,7 +497,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
           <option>Conference or summit</option><option>Exhibition or trade show</option><option>Brand activation</option><option>Corporate event</option><option>Voice-over</option><option>Wedding</option><option>Private celebration</option><option>Other</option>
         </select>
       </label>
-      <label>Date<input id="date" name="date" type="date" aria-describedby="e-date"><small class="err" id="e-date"></small></label>
+      <label>Date <span class="opt">(tap to pick from the calendar)</span><input id="date" name="date" type="date" aria-describedby="e-date"><small class="err" id="e-date"></small></label>
       <label>Location<input id="loc" name="loc" placeholder="City and venue" maxlength="140"></label>
       <label>Expected guests<input id="guests" name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="e-guests"><small class="err" id="e-guests"></small></label>
       <label>Duration<select id="dur" name="dur"><option>Half day</option><option>Full day</option><option>Multi-day</option><option>Evening</option><option>Not applicable</option></select></label>
@@ -798,6 +799,8 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
   if (!SEND_DIRECT) { $('fsend').textContent = 'Prepare my enquiry'; $('how2').textContent = 'Send it by email'; $('how2t').textContent = 'The form writes the email for you to send.'; }
   const today = new Date(); today.setHours(0, 0, 0, 0);
   $('date').min = new Date(today.getTime() - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const dp = $('date'); const openCal = () => { try { dp.showPicker(); } catch (e) {} };
+  dp.addEventListener('click', openCal); dp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCal(); } });
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, phoneRe = /^\+?[\d\s().-]{7,20}$/;
   const checks = {
     name: () => val('name').length < 2 ? 'Please enter your name.' : '',
