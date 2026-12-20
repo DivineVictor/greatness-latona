@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greatness Latona · The Global MC</title>
 <meta name="description" content="Greatness Latona is the Global MC and voice artist, based in Lagos, Nigeria, for conferences, exhibitions, summits, brand experiences and corporate events. Watch her reels, hear her voice and request availability.">
-<meta name="theme-color" content="#efe3cc">
+<meta name="theme-color" content="#0a0807">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -301,32 +301,6 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
 .vimg{translate:0 calc(var(--vp,0) * -40px)}
 /* cursor */
 @media(prefers-reduced-motion:reduce){.lbox,#dust{display:none}.w>span,.rv,.rv.wipe{translate:none!important;scale:none!important;opacity:1!important;clip-path:none!important}.kick.rv::before{width:28px}.mq,.vimg{transform:none;translate:none}}
-
-/* ===== champagne theme ===== */
-:root{color-scheme:light;--bg:#efe3cc;--bg2:#e8d9bd;--card:#f8f0e1;--ink:#1d1511;--soft:#4f4236;--mute:#62533f;--gold:#b8893a;--gold2:#7a5216;--glow:#b8893a;--line:#d8c4a0;--dim:#c9b38c}
-::selection{background:#b8893a55}
-nav.solid{background:#efe3ccf7}
-@media(max-width:940px){.links{background:#efe3ccf7}}
-.hero{background:radial-gradient(ellipse 45% 55% at 50% 55%,#f8eedb 0%,#f1e5cf 45%,var(--bg) 75%)}
-.spot{background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),#ffffff59,transparent 60%)}
-.giant span{background-image:linear-gradient(105deg,transparent 42%,#fff6e0e0 50%,transparent 58%),linear-gradient(180deg,#c99b45 0%,#9b6d22 50%,#5e3f14 100%)}
-.latona{text-shadow:none}
-.cut{filter:brightness(1.04) contrast(1.06) saturate(1.06) drop-shadow(0 30px 40px #3b250f33)}
-.scrollcue{border-color:#1d151155}
-.btn.ghost{box-shadow:inset 0 0 0 1px #1d151140}.btn.ghost::before{background:#1d15110d}
-.say i{color:#c3ad88}
-.player{box-shadow:0 40px 90px #3b250f40}
-.reel:hover{box-shadow:0 0 0 1px var(--gold),0 30px 60px #3b250f40}
-.reel .cap b{color:#fbf5ea}.reel .cap small{color:#f0d595}
-.voice{background:radial-gradient(ellipse 40% 60% at 22% 60%,#e6c79a 0%,transparent 70%),var(--bg)}
-.vimg img{filter:drop-shadow(0 30px 40px #3b250f40)}
-.ros-in{background:linear-gradient(170deg,#fffaf0,#f6ead3);box-shadow:0 40px 90px #3b250f33,0 0 0 1px #b08a4a40}
-.faq details[open]{border-color:#b8893a}
-.err{color:#b3261e}[aria-invalid=true]{border-color:#b3261e!important}
-#sent{background:#b8893a1a}
-footer .sig{background:linear-gradient(180deg,#c99b45,#9b6d22 55%,#5e3f14);-webkit-background-clip:text;background-clip:text}
-input,select,textarea{color-scheme:light}
-.facts dt,.eng .n{color:var(--gold2)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -630,7 +604,7 @@ input,select,textarea{color-scheme:light}
     const t = mDragT ?? aud.currentTime, cx = mW / 2, top = 26, mid = top + (mH - top) / 2, amp = (mH - top) / 2 - 8;
     mx.clearRect(0, 0, mW, mH);
     // time ruler
-    mx.fillStyle = '#6e5e4b'; mx.font = '11px Manrope, system-ui, sans-serif'; mx.textAlign = 'center';
+    mx.fillStyle = '#85796c'; mx.font = '11px Manrope, system-ui, sans-serif'; mx.textAlign = 'center';
     const s0 = t - cx / (mPX * BPS), s1 = t + cx / (mPX * BPS);
     for (let q = Math.floor(s0 * 4) / 4; q <= s1; q += .25) {
       if (q < 0) continue;
@@ -638,13 +612,13 @@ input,select,textarea{color-scheme:light}
       mx.fillRect(x, whole ? 12 : 16, 1, whole ? 8 : 4);
       if (whole) mx.fillText(fmt(q), x, 9);
     }
-    mx.fillStyle = '#d3bf9b'; mx.fillRect(0, top - 2, mW, 1); mx.fillRect(0, mid, mW, 1);
+    mx.fillStyle = '#2c241e'; mx.fillRect(0, top - 2, mW, 1); mx.fillRect(0, mid, mW, 1);
     // bars
     const i0 = Math.max(0, Math.floor(s0 * BPS) - 1), i1 = Math.min(mLv.length - 1, Math.ceil(s1 * BPS) + 1);
     const now = performance.now(), live = !aud.paused, ti = t * BPS;
     if (mAnim && live) { // soft glow at the playhead while it plays
       const g = mx.createRadialGradient(cx, mid, 0, cx, mid, amp * 1.4);
-      g.addColorStop(0, `rgba(184,137,58,${(.16 + .06 * Math.sin(now / 160)).toFixed(3)})`); g.addColorStop(1, 'rgba(184,137,58,0)');
+      g.addColorStop(0, `rgba(240,213,149,${(.16 + .06 * Math.sin(now / 160)).toFixed(3)})`); g.addColorStop(1, 'rgba(240,213,149,0)');
       mx.fillStyle = g; mx.fillRect(cx - amp * 1.4, top, amp * 2.8, mH - top);
     }
     for (let i = i0; i <= i1; i++) {
@@ -657,8 +631,8 @@ input,select,textarea{color-scheme:light}
         else k *= .78 + .22 * Math.sin(now / 520 - i * .32);
       }
       const h = Math.max(1.5, Math.min(amp + 4, mLv[i] * amp * k)), played = i / BPS <= t;
-      if (played) mx.fillStyle = '#8a5e1c';
-      else mx.fillStyle = mAnim && !live && Math.sin(now / 700 - i * .09) > .985 ? '#a88f63' : '#cdb894';
+      if (played) { const fade = Math.min(1, Math.max(0, 1 - (ti - i) / 60)); mx.fillStyle = fade > 0 ? `rgb(${240 - 37 * (1 - fade) | 0},${213 - 53 * (1 - fade) | 0},${149 - 67 * (1 - fade) | 0})` : '#cba052'; }
+      else mx.fillStyle = mAnim && !live && Math.sin(now / 700 - i * .09) > .985 ? '#7a6849' : '#4a3f35';
       mx.fillRect(x - 1.25, mid - h, 2.5, h * 2);
     }
     $('tcur').textContent = fmtc(t);
@@ -794,7 +768,7 @@ input,select,textarea{color-scheme:light}
         if (m.y < -.02) { m.y = 1.02; m.x = Math.random(); }
         const tw = .55 + .45 * Math.sin(now / 700 + m.s * 3);
         dx.beginPath(); dx.arc(m.x * dW, m.y * dH, m.r, 0, 6.2832);
-        dx.fillStyle = `rgba(160,115,40,${(m.a * tw).toFixed(3)})`; dx.shadowColor = 'rgba(184,137,58,.5)'; dx.shadowBlur = 6; dx.fill();
+        dx.fillStyle = `rgba(240,213,149,${(m.a * tw).toFixed(3)})`; dx.shadowColor = 'rgba(240,200,120,.8)'; dx.shadowBlur = 6; dx.fill();
       }
       requestAnimationFrame(dust);
     };
