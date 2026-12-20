@@ -1,4 +1,0 @@
-# Netlify settings: the site is plain HTML, so there is nothing to build.
-[build]
-  publish = "."
-  command = ""

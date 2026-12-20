@@ -487,8 +487,8 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
         <a href="https://www.linkedin.com/in/greatness-latona-146056227/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10v6.5M7.5 7.3v.1M11 16.5V10m0 2.8c0-1.6 1-2.9 2.6-2.9s2.4 1.1 2.4 2.9v3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><small>LinkedIn</small>Greatness Latona</span></a>
       </div>
     </div>
-    <form id="f" name="booking" method="POST" data-netlify="true" netlify-honeypot="company-site" novalidate>
-      <input type="hidden" name="form-name" value="booking"><input type="hidden" name="enquiry"><p class="sr"><label>Leave this empty<input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+    <form id="f" name="booking" method="POST" novalidate>
+      <p class="sr"><label>Leave this empty<input name="company-site" tabindex="-1" autocomplete="off"></label></p>
       <label>Your name<input id="name" name="name" autocomplete="name" required maxlength="80" aria-describedby="e-name"><small class="err" id="e-name"></small></label>
       <label>Organisation<input id="org" name="org" autocomplete="organization"></label>
       <label>Phone or email<input id="reach" name="reach" required maxlength="120" autocomplete="email" aria-describedby="e-reach"><small class="err" id="e-reach"></small></label>
@@ -797,7 +797,7 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
   $('yr').textContent = new Date().getFullYear();
 
   const val = id => $(id).value.trim();
-  // Booking: sends straight to Greatness when the site is hosted on Netlify (Netlify Forms),
+  // Booking: sends straight to Greatness's Gmail through FormSubmit (formsubmit.co) when the site is online,
   // otherwise falls back to a ready-made email the visitor can send.
   const SEND_DIRECT = location.protocol.startsWith('http') && !/claude|localhost|127\.0\.0\.1/.test(location.hostname);
   if (!SEND_DIRECT) { $('fsend').textContent = 'Prepare my enquiry'; $('how2').textContent = 'Send it by email'; $('how2t').textContent = 'The form writes the email for you to send.'; }
@@ -849,9 +849,20 @@ footer .row2{max-width:1240px;margin:30px auto 0;display:flex;flex-wrap:wrap;gap
     if (!SEND_DIRECT) { showEmail('Your enquiry is ready.', 'Copy it or open it in your email app and send it to latonagreatness3@gmail.com.'); return; }
     const btn = $('fsend'); btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      const body = new URLSearchParams(new FormData($('f'))); body.set('enquiry', $('out').textContent);
-      const r = await fetch('/', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body});
-      if (!r.ok) throw new Error(r.status);
+      if (!$('f').elements['company-site'].value) {
+        const reach = val('reach'), multiDay = multi() && val('date2');
+        const data = {
+          _subject: `New booking enquiry from ${val('name')}`, _template: 'table', _captcha: 'false',
+          Name: val('name'), Organisation: val('org'), 'Phone or email': reach, 'Booking for': val('type'), Duration: val('dur'),
+          [multiDay ? 'From' : 'Date']: val('date'), ...(multiDay ? {To: val('date2')} : {}), 'Starts at': val('t1'), 'Ends at': val('t2'),
+          'Expected guests': val('guests'), City: val('city'), 'State or region': val('state'), Country: val('country'), Venue: val('loc'),
+          Message: val('msg'), Enquiry: $('out').textContent
+        };
+        if (reach.includes('@')) data._replyto = reach;
+        const r = await fetch('https://formsubmit.co/ajax/latonagreatness3@gmail.com', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(data)});
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      }
       $('sent').classList.add('on'); $('sent').focus({preventScroll: true}); $('sent').scrollIntoView({block: 'nearest', behavior: reduce ? 'auto' : 'smooth'});
       $('f').querySelectorAll('input:not([type=hidden]),textarea').forEach(i => { i.value = ''; i.removeAttribute('aria-invalid'); });
       showEmail('Your copy', 'Keep this for your records.'); $('done').classList.add('copyonly');
